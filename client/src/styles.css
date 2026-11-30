@@ -100,6 +100,20 @@ button, input, select { font: inherit; }
 .book-facts dd { margin: 0; color: #393e34; text-align: right; }
 .detail-note { margin: 26px 0 0; color: #78866a; font-family: "Playfair Display", Georgia, serif; font-size: 14px; font-style: italic; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+.header-nav { display: flex; align-items: center; gap: 18px; font-size: 12px; }
+.header-nav a { text-decoration: none; }
+.reading-count { color: #687461; }
+.nav-button { padding: 7px 10px; border: 1px solid #daddd2; border-radius: 3px; background: #fbfaf7; cursor: pointer; }
+.reading-list-button, .auth-card button, .booking-card button { margin-top: 22px; padding: 11px 15px; color: #fff; border: 0; border-radius: 3px; background: #435b48; cursor: pointer; }
+.auth-shell, .booking-shell { width: min(430px, 87vw); margin: 70px auto; }
+.auth-card, .booking-card { display: flex; flex-direction: column; padding: 38px; border: 1px solid #e8e5dc; background: #fbfaf7; }
+.auth-card h1, .booking-card h1 { margin: 0 0 24px; font-family: "Playfair Display", Georgia, serif; font-weight: 500; }
+.auth-card label, .booking-card label { display: flex; flex-direction: column; gap: 7px; margin-top: 14px; color: #62675b; font-size: 12px; }
+.auth-card input, .booking-card input, .booking-card select { height: 42px; padding: 0 11px; border: 1px solid #dddcd3; border-radius: 3px; background: #fff; }
+.auth-card p:last-child { margin-top: 18px; font-size: 12px; }
+.form-error { color: #943f35; }
+.form-success { color: #526a4e; }
+.time-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 @media (max-width: 760px) {
   .header-note { display: none; }
