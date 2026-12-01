@@ -9,7 +9,8 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
-    "build": "tsc --noEmit"
+    "build": "tsc --noEmit",
+    "test": "jest"
   },
   "dependencies": {
     "@nestjs/common": "^10.4.15",
@@ -28,9 +29,12 @@
     "rxjs": "^7.8.1"
   },
   "devDependencies": {
+    "@types/jest": "^30.0.0",
     "@types/node": "^22.13.4",
     "@types/passport-jwt": "^4.0.1",
+    "jest": "^30.5.2",
     "prisma": "^6.19.0",
+    "ts-jest": "^29.4.15",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3"
   }
