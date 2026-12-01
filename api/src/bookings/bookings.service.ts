@@ -7,6 +7,19 @@ import { CreateBookingDto } from "./dto/create-booking.dto";
 export class BookingsService {
   constructor(private readonly prisma: PrismaService) {}
 
+  findAll() {
+    return this.prisma.booking.findMany({
+      include: { user: true, space: true },
+      orderBy: { startTime: "asc" },
+    });
+  }
+
+  findSpaces() {
+    return this.prisma.space.findMany({
+      orderBy: { name: "asc" },
+    });
+  }
+
   async create(createBookingDto: CreateBookingDto, userId: number): Promise<unknown>;
   async create(userId: number, createBookingDto: CreateBookingDto): Promise<unknown>;
   async create(

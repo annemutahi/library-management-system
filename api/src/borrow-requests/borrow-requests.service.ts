@@ -9,6 +9,13 @@ import { calculateFine } from "./fine-calculator";
 export class BorrowRequestsService {
   constructor(private readonly prisma: PrismaService) {}
 
+  findAll() {
+    return this.prisma.borrowRequest.findMany({
+      include: { user: true, book: true },
+      orderBy: { createdAt: "desc" },
+    });
+  }
+
   create(createBorrowRequestDto: CreateBorrowRequestDto, userId: number): unknown;
   create(userId: number, createBorrowRequestDto: CreateBorrowRequestDto): unknown;
   create(

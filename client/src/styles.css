@@ -114,6 +114,21 @@ button, input, select { font: inherit; }
 .form-error { color: #943f35; }
 .form-success { color: #526a4e; }
 .time-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.borrow-request-form { margin-top: 18px; padding-top: 18px; border-top: 1px solid #e7e4dc; }
+.borrow-request-form label { display: flex; flex-direction: column; gap: 7px; color: #62675b; font-size: 12px; }
+.borrow-request-form input { height: 42px; padding: 0 11px; border: 1px solid #dddcd3; border-radius: 3px; }
+.admin-shell { width: min(1120px, 87vw); margin: 54px auto 80px; }
+.admin-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px; }
+.admin-heading h1 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 34px; font-weight: 500; }
+.admin-tabs { display: flex; gap: 8px; }
+.admin-tabs button { padding: 9px 12px; border: 1px solid #dddcd3; background: #fbfaf7; cursor: pointer; }
+.admin-tabs button.active { color: #fff; border-color: #435b48; background: #435b48; }
+.admin-table { border: 1px solid #e5e2d8; background: #fbfaf7; }
+.admin-row { display: grid; grid-template-columns: 1fr 1.4fr .8fr 1fr .8fr; gap: 12px; align-items: center; min-height: 64px; padding: 10px 16px; border-top: 1px solid #eeece6; font-size: 12px; }
+.admin-row-header { min-height: 42px; color: #85867d; border-top: 0; background: #f1efe7; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+.admin-row select { height: 36px; border: 1px solid #dddcd3; background: #fff; }
+.booking-row { grid-template-columns: 1fr 1fr 1.5fr .7fr; }
+.empty-state { margin: 0; padding: 28px; color: #77796d; text-align: center; }
 
 @media (max-width: 760px) {
   .header-note { display: none; }

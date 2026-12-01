@@ -26,6 +26,7 @@ export default function RegisterPage() {
       const token = data.accessToken || data.token;
       if (!token) throw new Error("No authentication token was returned.");
       window.localStorage.setItem("token", token);
+      window.localStorage.setItem("user", JSON.stringify(data.user || {}));
       mergeGuestReadingList(data.user?.id || data.user?.email || email);
       navigate("/");
     } catch (submitError) {

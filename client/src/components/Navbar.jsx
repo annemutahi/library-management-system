@@ -5,9 +5,16 @@ export default function Navbar() {
   const { readingListCount } = useReadingList();
   const navigate = useNavigate();
   const token = window.localStorage.getItem("token");
+  let user = null;
+  try {
+    user = JSON.parse(window.localStorage.getItem("user") || "null");
+  } catch {
+    user = null;
+  }
 
   const logout = () => {
     window.localStorage.removeItem("token");
+    window.localStorage.removeItem("user");
     navigate("/login");
   };
 
@@ -20,6 +27,7 @@ export default function Navbar() {
       <nav className="header-nav" aria-label="Main navigation">
         <Link to="/">Books</Link>
         {token && <Link to="/spaces">Book a space</Link>}
+        {user?.role === "LIBRARIAN" && <Link to="/admin">Admin</Link>}
         <span className="reading-count">Reading List ({readingListCount})</span>
         {token
           ? <button type="button" className="nav-button" onClick={logout}>Log out</button>

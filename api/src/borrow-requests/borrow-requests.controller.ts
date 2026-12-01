@@ -1,4 +1,4 @@
-import { Body, Controller, Param, ParseIntPipe, Patch, Post, Request, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post, Request, UseGuards } from "@nestjs/common";
 import { Role, BorrowStatus } from "@prisma/client";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { Roles } from "../auth/roles.decorator";
@@ -14,6 +14,20 @@ interface AuthenticatedRequest {
 @Controller("borrow-requests")
 export class BorrowRequestsController {
   constructor(private readonly borrowRequestsService: BorrowRequestsService) {}
+
+  @Get()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.LIBRARIAN)
+  findAll() {
+    return this.borrowRequestsService.findAll();
+  }
+
+  @Get("admin")
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.LIBRARIAN)
+  findAllAdmin() {
+    return this.borrowRequestsService.findAll();
+  }
 
   @Post()
   @UseGuards(JwtAuthGuard)

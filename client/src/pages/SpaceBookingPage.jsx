@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function SpaceBookingPage() {
   const [space, setSpace] = useState("");
@@ -6,10 +8,49 @@ export default function SpaceBookingPage() {
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
   const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [spaces, setSpaces] = useState([]);
 
-  const handleSubmit = (event) => {
+  useEffect(() => {
+    const token = window.localStorage.getItem("token");
+    fetch(`${API_URL}/bookings/spaces`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || "Could not load spaces.");
+        setSpaces(data);
+      })
+      .catch((loadError) => setError(loadError.message || "Could not load spaces."));
+  }, []);
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setMessage(`Space booked: ${space} on ${date}, ${startTime}–${endTime}`);
+    setError("");
+    setMessage("");
+    const startTimeValue = new Date(`${date}T${startTime}:00`);
+    const endTimeValue = new Date(`${date}T${endTime}:00`);
+
+    try {
+      const token = window.localStorage.getItem("token");
+      const response = await fetch(`${API_URL}/bookings`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          spaceId: Number(space),
+          startTime: startTimeValue.toISOString(),
+          endTime: endTimeValue.toISOString(),
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || "Could not book the space.");
+      setMessage("Your space booking was submitted.");
+    } catch (submitError) {
+      setError(submitError.message || "Could not book the space.");
+    }
   };
 
   return (
@@ -18,12 +59,13 @@ export default function SpaceBookingPage() {
         <p className="eyebrow">YOUR QUIET CORNER</p>
         <h1>Book a space</h1>
         {message && <p className="form-success" role="status">{message}</p>}
+        {error && <p className="form-error" role="alert">{error}</p>}
         <label>Space
           <select value={space} onChange={(event) => setSpace(event.target.value)} required>
             <option value="">Choose a space</option>
-            <option value="Reading Room">Reading Room</option>
-            <option value="Study Room">Study Room</option>
-            <option value="Collaboration Room">Collaboration Room</option>
+            {spaces.map((item) => (
+              <option key={item.id} value={item.id}>{item.name}</option>
+            ))}
           </select>
         </label>
         <label>Date

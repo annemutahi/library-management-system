@@ -29,7 +29,27 @@ const bookData = [
   { title: "Patterns in the Natural World", author: "Noah Kim", isbn: "9780000000016", publicationYear: 2017, genre: "Science" },
 ];
 
+const spaceData = [
+  { name: "Reading Room", capacity: 24, description: "A quiet shared reading area." },
+  { name: "Study Room", capacity: 6, description: "A private room for focused study." },
+  { name: "Collaboration Room", capacity: 10, description: "A room for group discussions." },
+];
+
 async function main(): Promise<void> {
+  for (const space of spaceData) {
+    const existingSpace = await prisma.space.findFirst({
+      where: { name: space.name },
+    });
+    if (existingSpace) {
+      await prisma.space.update({
+        where: { id: existingSpace.id },
+        data: space,
+      });
+    } else {
+      await prisma.space.create({ data: space });
+    }
+  }
+
   const genres = await Promise.all(
     genreData.map((genre) =>
       prisma.genre.upsert({
